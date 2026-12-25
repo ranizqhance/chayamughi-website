@@ -1,0 +1,21 @@
+# Paste at the TOP of the live site's .htaccess when the new site goes up.
+# Do not replace the existing .htaccess: the current Laravel site and /blog need it.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# One address only: https, no www
+RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://chayamughi.in%{REQUEST_URI} [R=301,L,NE]
+
+# /index.html duplicates /
+RewriteCond %{THE_REQUEST} \s/index\.html[?\s] [NC]
+RewriteRule ^index\.html$ https://chayamughi.in/ [R=301,L]
+
+# Old pages to their new versions
+RewriteRule ^about/?$ https://chayamughi.in/about.html [R=301,L]
+RewriteRule ^services/?$ https://chayamughi.in/ceremonies.html [R=301,L]
+RewriteRule ^gallery/?$ https://chayamughi.in/ceremonies.html [R=301,L]
+RewriteRule ^contact/?$ https://chayamughi.in/#contact [R=301,L,NE]
+</IfModule>
