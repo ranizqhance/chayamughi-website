@@ -1,0 +1,6 @@
+*
+!nginx.conf
+!*.html
+!robots.txt
+!sitemap.xml
+!assets

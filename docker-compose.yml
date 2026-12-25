@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: chayamughi-website
+    container_name: chayamughi-website
+    ports:
+      - "1199:1199"
+    restart: unless-stopped
