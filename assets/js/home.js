@@ -1,5 +1,5 @@
 /* Chayamughi home page */
-const IMG='https://chayamughi.in/assets1/images/gallery/';
+const IMG='assets/images/site/';
 const pic=p=>p.indexOf('/')>-1?p:IMG+p;   // local photos live in assets/images
 
 /* ---- Ceremonies (tiles link to each chapter) ---- */
